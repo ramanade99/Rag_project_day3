@@ -1,0 +1,9 @@
+{"resourceType":"Bundle","type":"collection","entry":[
+ {"resource":{"resourceType":"MedicationKnowledge","id":"mk-ritonavir-like","code":{"coding":[{"system":"http://www.nlm.nih.gov/research/umls/rxnorm","code":"6135","display":"Ketoconazole"}]},
+  "relatedMedicationKnowledge":[{"type":{"text":"inhibits"},"reference":"CYP3A4"}],
+  "contraindication":[{"display":"Apixaban"}],
+  "indicationGuideline":[{"text":"Ketoconazole inhibits CYP3A4 (FHIR record mk-ketoconazole)."}]}},
+ {"resource":{"resourceType":"MedicationKnowledge","id":"mk-sertraline","code":{"coding":[{"code":"36437","display":"Sertraline"}]},
+  "contraindication":[{"display":"Linezolid"}],
+  "indicationGuideline":[{"text":"Sertraline is indicated for major depressive disorder."}]}}
+]}

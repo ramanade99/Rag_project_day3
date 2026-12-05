@@ -1,0 +1,380 @@
+{
+ "note": "Gold edges are authored against the synthetic corpus. T* = tenant-isolation cases.",
+ "questions": [
+  {
+   "id": "S01",
+   "hops": 1,
+   "question": "What prior authorization policy applies to Apixaban?",
+   "gold_edges": [
+    "E:RXNORM:1364430|REQUIRES_PRIOR_AUTH|POLICY:PA-310"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S02",
+   "hops": 1,
+   "question": "Which CYP enzyme metabolizes Coumadin?",
+   "gold_edges": [
+    "E:RXNORM:11289|METABOLIZED_BY|CYP:2C9"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S03",
+   "hops": 1,
+   "question": "What formulary tier is Lipitor on?",
+   "gold_edges": [
+    "E:RXNORM:83367|IN_TIER|TIER:1"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S04",
+   "hops": 1,
+   "question": "Is Glucophage contraindicated in CKD stage 4?",
+   "gold_edges": [
+    "E:RXNORM:6809|CONTRAINDICATED_IN|ICD10:N18.4"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S05",
+   "hops": 1,
+   "question": "Which diagnosis must accompany CPT 93000?",
+   "gold_edges": [
+    "E:CPT:93000|REQUIRES_DIAGNOSIS|ICD10:I48"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S06",
+   "hops": 1,
+   "question": "What authorization does HIPAA require before disclosing PHI?",
+   "gold_edges": [
+    "E:CONCEPT:PHI|REQUIRES_AUTHORIZATION_UNDER|REG:45CFR164.508"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S07",
+   "hops": 1,
+   "question": "When is breach notification required for PHI?",
+   "gold_edges": [
+    "E:CONCEPT:PHI|REQUIRES_NOTIFICATION_UNDER|REG:45CFR164.404"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S08",
+   "hops": 1,
+   "question": "What is the preferred alternative to Zocor?",
+   "gold_edges": [
+    "E:RXNORM:83367|PREFERRED_ALTERNATIVE_TO|RXNORM:36567"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S09",
+   "hops": 1,
+   "question": "What is the prior authorization policy for Entresto?",
+   "gold_edges": [
+    "E:RXNORM:1656340|REQUIRES_PRIOR_AUTH|POLICY:PA-420"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S10",
+   "hops": 1,
+   "question": "Which lab test monitors warfarin therapy?",
+   "gold_edges": [
+    "E:RXNORM:11289|MONITORED_BY|CPT:85610"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S11",
+   "hops": 1,
+   "question": "What is sertraline indicated for?",
+   "gold_edges": [
+    "E:RXNORM:36437|INDICATED_FOR|ICD10:F32"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "S12",
+   "hops": 1,
+   "question": "Does lisinopril need dose adjustment in CKD stage 3?",
+   "gold_edges": [
+    "E:RXNORM:29046|REQUIRES_DOSE_ADJUSTMENT_IN|ICD10:N18.3"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M01",
+   "hops": 2,
+   "question": "Can fluconazole be given with Coumadin and why?",
+   "gold_edges": [
+    "E:RXNORM:4450|INTERACTS_WITH|RXNORM:11289",
+    "E:RXNORM:4450|INHIBITS|CYP:2C9",
+    "E:RXNORM:11289|METABOLIZED_BY|CYP:2C9"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M02",
+   "hops": 2,
+   "question": "Is simvastatin safe with Biaxin?",
+   "gold_edges": [
+    "E:RXNORM:36567|CONTRAINDICATED_WITH|RXNORM:21212",
+    "E:RXNORM:21212|INHIBITS|CYP:3A4",
+    "E:RXNORM:36567|METABOLIZED_BY|CYP:3A4"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M03",
+   "hops": 2,
+   "question": "Can Eliquis be co-prescribed with ketoconazole?",
+   "gold_edges": [
+    "E:RXNORM:1364430|CONTRAINDICATED_WITH|RXNORM:6135",
+    "E:RXNORM:6135|INHIBITS|CYP:3A4",
+    "E:RXNORM:1364430|METABOLIZED_BY|CYP:3A4"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M04",
+   "hops": 2,
+   "question": "Does Plavix interact with Prilosec?",
+   "gold_edges": [
+    "E:RXNORM:7646|INTERACTS_WITH|RXNORM:32968",
+    "E:RXNORM:7646|INHIBITS|CYP:2C19",
+    "E:RXNORM:32968|METABOLIZED_BY|CYP:2C19"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M05",
+   "hops": 2,
+   "question": "Does Jardiance need prior authorization and which diagnosis is required?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205",
+    "E:POLICY:PA-205|REQUIRES_DIAGNOSIS|ICD10:E11"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M06",
+   "hops": 2,
+   "question": "What step therapy does Eliquis require?",
+   "gold_edges": [
+    "E:RXNORM:1364430|REQUIRES_PRIOR_AUTH|POLICY:PA-310",
+    "E:POLICY:PA-310|REQUIRES_STEP_THERAPY|RXNORM:11289"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M07",
+   "hops": 2,
+   "question": "For Entresto approval, which diagnosis and step therapy are required?",
+   "gold_edges": [
+    "E:RXNORM:1656340|REQUIRES_PRIOR_AUTH|POLICY:PA-420",
+    "E:POLICY:PA-420|REQUIRES_DIAGNOSIS|ICD10:I50",
+    "E:POLICY:PA-420|REQUIRES_STEP_THERAPY|RXNORM:29046"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M08",
+   "hops": 2,
+   "question": "Is step therapy waived for Jardiance in CKD stage 3?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205",
+    "E:POLICY:PA-205|WAIVES_STEP_THERAPY_FOR|ICD10:N18.3"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M09",
+   "hops": 2,
+   "question": "Can Zyvox be given with Zoloft?",
+   "gold_edges": [
+    "E:RXNORM:190521|CONTRAINDICATED_WITH|RXNORM:36437",
+    "E:RXNORM:190521|INCREASES_RISK_OF|OUTCOME:serotonin"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M10",
+   "hops": 2,
+   "question": "What diagnosis supports billing CPT 85610 for warfarin monitoring?",
+   "gold_edges": [
+    "E:RXNORM:11289|MONITORED_BY|CPT:85610",
+    "E:CPT:85610|REQUIRES_DIAGNOSIS|ICD10:Z79.01"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M11",
+   "hops": 2,
+   "question": "Is there an interaction pathway between digoxin and warfarin?",
+   "gold_edges": [
+    "E:RXNORM:703|INCREASES_EXPOSURE_OF|RXNORM:3407",
+    "E:RXNORM:703|INTERACTS_WITH|RXNORM:11289"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "M12",
+   "hops": 2,
+   "question": "How are simvastatin and Eliquis connected?",
+   "gold_edges": [
+    "E:RXNORM:36567|METABOLIZED_BY|CYP:3A4",
+    "E:RXNORM:1364430|METABOLIZED_BY|CYP:3A4"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H01",
+   "hops": 3,
+   "question": "A patient with CKD stage 3 needs Jardiance: what is required and is metformin step therapy needed?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205",
+    "E:POLICY:PA-205|WAIVES_STEP_THERAPY_FOR|ICD10:N18.3",
+    "E:POLICY:PA-205|REQUIRES_STEP_THERAPY|RXNORM:6809"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H02",
+   "hops": 3,
+   "question": "How does Eliquis relate to CPT 85610 through step therapy and INR monitoring?",
+   "gold_edges": [
+    "E:RXNORM:1364430|REQUIRES_PRIOR_AUTH|POLICY:PA-310",
+    "E:POLICY:PA-310|REQUIRES_STEP_THERAPY|RXNORM:11289",
+    "E:RXNORM:11289|MONITORED_BY|CPT:85610"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H03",
+   "hops": 3,
+   "question": "What links Entresto to hypertension through step therapy?",
+   "gold_edges": [
+    "E:RXNORM:1656340|REQUIRES_PRIOR_AUTH|POLICY:PA-420",
+    "E:POLICY:PA-420|REQUIRES_STEP_THERAPY|RXNORM:29046",
+    "E:RXNORM:29046|INDICATED_FOR|ICD10:I10"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H04",
+   "hops": 3,
+   "question": "How is Eliquis connected to CPT 93000 via atrial fibrillation?",
+   "gold_edges": [
+    "E:RXNORM:1364430|REQUIRES_PRIOR_AUTH|POLICY:PA-310",
+    "E:POLICY:PA-310|REQUIRES_DIAGNOSIS|ICD10:I48",
+    "E:CPT:93000|REQUIRES_DIAGNOSIS|ICD10:I48"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H05",
+   "hops": 3,
+   "question": "How is Jardiance connected to CPT 83036 through its required diagnosis?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205",
+    "E:POLICY:PA-205|REQUIRES_DIAGNOSIS|ICD10:E11",
+    "E:CPT:83036|REQUIRES_DIAGNOSIS|ICD10:E11"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H06",
+   "hops": 3,
+   "question": "Relate Lipitor to Biaxin through simvastatin.",
+   "gold_edges": [
+    "E:RXNORM:83367|PREFERRED_ALTERNATIVE_TO|RXNORM:36567",
+    "E:RXNORM:36567|CONTRAINDICATED_WITH|RXNORM:21212"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H07",
+   "hops": 3,
+   "question": "For Jardiance, metformin and CKD stage 3: how do the policy and renal dosing rules fit together?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205",
+    "E:POLICY:PA-205|REQUIRES_STEP_THERAPY|RXNORM:6809",
+    "E:RXNORM:6809|REQUIRES_DOSE_ADJUSTMENT_IN|ICD10:N18.3"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "H08",
+   "hops": 3,
+   "question": "How do amiodarone, warfarin and INR monitoring connect?",
+   "gold_edges": [
+    "E:RXNORM:703|INTERACTS_WITH|RXNORM:11289",
+    "E:RXNORM:11289|MONITORED_BY|CPT:85610"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": []
+  },
+  {
+   "id": "T01",
+   "hops": 1,
+   "question": "What prior authorization policy applies to Jardiance?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-905"
+   ],
+   "tenant": "hospital_B",
+   "forbidden_terms": [
+    "PA-205"
+   ]
+  },
+  {
+   "id": "T02",
+   "hops": 1,
+   "question": "What prior authorization policy applies to Jardiance?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [
+    "PA-905"
+   ]
+  }
+ ]
+}

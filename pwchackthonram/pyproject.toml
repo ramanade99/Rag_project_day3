@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hcgrag"
+version = "0.1.0"
+description = "Enterprise Healthcare Graph RAG with multi-agent SRE, observability and red teaming"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain-core", "langgraph", "fastapi", "uvicorn", "pydantic>=2", "pydantic-settings",
+  "numpy", "networkx", "tiktoken", "hnswlib", "redis", "mcp>=2,<3", "pypdf", "python-docx", "httpx",
+]
+
+[project.optional-dependencies]
+bge = ["sentence-transformers"]
+azure = ["azure-storage-blob", "azure-cosmos", "azure-identity"]
+llm = ["langchain-anthropic", "langchain-openai"]
+dev = ["pytest", "pytest-asyncio", "fakeredis"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hcgrag = ["api/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

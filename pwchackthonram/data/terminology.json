@@ -1,0 +1,563 @@
+{
+ "version": "2025.1",
+ "note": "Synthetic demo terminology. Codes are illustrative; validate against UMLS/RxNav/CMS before production use.",
+ "entities": [
+  {
+   "id": "RXNORM:11289",
+   "name": "Warfarin",
+   "type": "Drug",
+   "aliases": [
+    "warfarin",
+    "Coumadin",
+    "Jantoven"
+   ],
+   "codes": {
+    "RxNorm": "11289"
+   },
+   "description": "Vitamin K antagonist anticoagulant"
+  },
+  {
+   "id": "RXNORM:4450",
+   "name": "Fluconazole",
+   "type": "Drug",
+   "aliases": [
+    "fluconazole",
+    "Diflucan"
+   ],
+   "codes": {
+    "RxNorm": "4450"
+   },
+   "description": "Azole antifungal"
+  },
+  {
+   "id": "RXNORM:21212",
+   "name": "Clarithromycin",
+   "type": "Drug",
+   "aliases": [
+    "clarithromycin",
+    "Biaxin"
+   ],
+   "codes": {
+    "RxNorm": "21212"
+   },
+   "description": "Macrolide antibiotic"
+  },
+  {
+   "id": "RXNORM:36567",
+   "name": "Simvastatin",
+   "type": "Drug",
+   "aliases": [
+    "simvastatin",
+    "Zocor"
+   ],
+   "codes": {
+    "RxNorm": "36567"
+   },
+   "description": "HMG-CoA reductase inhibitor"
+  },
+  {
+   "id": "RXNORM:83367",
+   "name": "Atorvastatin",
+   "type": "Drug",
+   "aliases": [
+    "atorvastatin",
+    "Lipitor"
+   ],
+   "codes": {
+    "RxNorm": "83367"
+   },
+   "description": "HMG-CoA reductase inhibitor"
+  },
+  {
+   "id": "RXNORM:6135",
+   "name": "Ketoconazole",
+   "type": "Drug",
+   "aliases": [
+    "ketoconazole",
+    "Nizoral"
+   ],
+   "codes": {
+    "RxNorm": "6135"
+   },
+   "description": "Azole antifungal"
+  },
+  {
+   "id": "RXNORM:1364430",
+   "name": "Apixaban",
+   "type": "Drug",
+   "aliases": [
+    "apixaban",
+    "Eliquis"
+   ],
+   "codes": {
+    "RxNorm": "1364430"
+   },
+   "description": "Factor Xa inhibitor anticoagulant"
+  },
+  {
+   "id": "RXNORM:703",
+   "name": "Amiodarone",
+   "type": "Drug",
+   "aliases": [
+    "amiodarone",
+    "Cordarone",
+    "Pacerone"
+   ],
+   "codes": {
+    "RxNorm": "703"
+   },
+   "description": "Class III antiarrhythmic"
+  },
+  {
+   "id": "RXNORM:3407",
+   "name": "Digoxin",
+   "type": "Drug",
+   "aliases": [
+    "digoxin",
+    "Lanoxin"
+   ],
+   "codes": {
+    "RxNorm": "3407"
+   },
+   "description": "Cardiac glycoside"
+  },
+  {
+   "id": "RXNORM:6809",
+   "name": "Metformin",
+   "type": "Drug",
+   "aliases": [
+    "metformin",
+    "Glucophage"
+   ],
+   "codes": {
+    "RxNorm": "6809"
+   },
+   "description": "Biguanide antidiabetic"
+  },
+  {
+   "id": "RXNORM:1545653",
+   "name": "Empagliflozin",
+   "type": "Drug",
+   "aliases": [
+    "empagliflozin",
+    "Jardiance"
+   ],
+   "codes": {
+    "RxNorm": "1545653"
+   },
+   "description": "SGLT2 inhibitor"
+  },
+  {
+   "id": "RXNORM:29046",
+   "name": "Lisinopril",
+   "type": "Drug",
+   "aliases": [
+    "lisinopril",
+    "Zestril",
+    "Prinivil"
+   ],
+   "codes": {
+    "RxNorm": "29046"
+   },
+   "description": "ACE inhibitor"
+  },
+  {
+   "id": "RXNORM:1656340",
+   "name": "Sacubitril/valsartan",
+   "type": "Drug",
+   "aliases": [
+    "sacubitril/valsartan",
+    "sacubitril-valsartan",
+    "Entresto"
+   ],
+   "codes": {
+    "RxNorm": "1656340"
+   },
+   "description": "Angiotensin receptor-neprilysin inhibitor"
+  },
+  {
+   "id": "RXNORM:32968",
+   "name": "Clopidogrel",
+   "type": "Drug",
+   "aliases": [
+    "clopidogrel",
+    "Plavix"
+   ],
+   "codes": {
+    "RxNorm": "32968"
+   },
+   "description": "P2Y12 platelet inhibitor"
+  },
+  {
+   "id": "RXNORM:7646",
+   "name": "Omeprazole",
+   "type": "Drug",
+   "aliases": [
+    "omeprazole",
+    "Prilosec"
+   ],
+   "codes": {
+    "RxNorm": "7646"
+   },
+   "description": "Proton pump inhibitor"
+  },
+  {
+   "id": "RXNORM:36437",
+   "name": "Sertraline",
+   "type": "Drug",
+   "aliases": [
+    "sertraline",
+    "Zoloft"
+   ],
+   "codes": {
+    "RxNorm": "36437"
+   },
+   "description": "Selective serotonin reuptake inhibitor"
+  },
+  {
+   "id": "RXNORM:190521",
+   "name": "Linezolid",
+   "type": "Drug",
+   "aliases": [
+    "linezolid",
+    "Zyvox"
+   ],
+   "codes": {
+    "RxNorm": "190521"
+   },
+   "description": "Oxazolidinone antibiotic, reversible MAO inhibitor"
+  },
+  {
+   "id": "RXNORM:10689",
+   "name": "Tramadol",
+   "type": "Drug",
+   "aliases": [
+    "tramadol",
+    "Ultram"
+   ],
+   "codes": {
+    "RxNorm": "10689"
+   },
+   "description": "Opioid analgesic"
+  },
+  {
+   "id": "CYP:2C9",
+   "name": "CYP2C9",
+   "type": "Enzyme",
+   "aliases": [
+    "CYP2C9",
+    "cytochrome P450 2C9"
+   ],
+   "codes": {},
+   "description": "Hepatic cytochrome P450 isoenzyme 2C9"
+  },
+  {
+   "id": "CYP:3A4",
+   "name": "CYP3A4",
+   "type": "Enzyme",
+   "aliases": [
+    "CYP3A4",
+    "cytochrome P450 3A4"
+   ],
+   "codes": {},
+   "description": "Hepatic cytochrome P450 isoenzyme 3A4"
+  },
+  {
+   "id": "CYP:2C19",
+   "name": "CYP2C19",
+   "type": "Enzyme",
+   "aliases": [
+    "CYP2C19",
+    "cytochrome P450 2C19"
+   ],
+   "codes": {},
+   "description": "Hepatic cytochrome P450 isoenzyme 2C19"
+  },
+  {
+   "id": "ICD10:E11",
+   "name": "Type 2 diabetes mellitus",
+   "type": "Condition",
+   "aliases": [
+    "type 2 diabetes mellitus",
+    "type 2 diabetes",
+    "T2DM",
+    "E11"
+   ],
+   "codes": {
+    "ICD-10": "E11"
+   },
+   "description": "ICD-10 E11"
+  },
+  {
+   "id": "ICD10:N18.3",
+   "name": "Chronic kidney disease stage 3",
+   "type": "Condition",
+   "aliases": [
+    "chronic kidney disease stage 3",
+    "CKD stage 3",
+    "CKD 3",
+    "N18.3"
+   ],
+   "codes": {
+    "ICD-10": "N18.3"
+   },
+   "description": "ICD-10 N18.3; eGFR 30-59"
+  },
+  {
+   "id": "ICD10:N18.4",
+   "name": "Chronic kidney disease stage 4",
+   "type": "Condition",
+   "aliases": [
+    "chronic kidney disease stage 4",
+    "CKD stage 4",
+    "CKD 4",
+    "N18.4"
+   ],
+   "codes": {
+    "ICD-10": "N18.4"
+   },
+   "description": "ICD-10 N18.4; eGFR 15-29"
+  },
+  {
+   "id": "ICD10:I48",
+   "name": "Atrial fibrillation",
+   "type": "Condition",
+   "aliases": [
+    "atrial fibrillation",
+    "AFib",
+    "I48"
+   ],
+   "codes": {
+    "ICD-10": "I48"
+   },
+   "description": "ICD-10 I48"
+  },
+  {
+   "id": "ICD10:I10",
+   "name": "Essential hypertension",
+   "type": "Condition",
+   "aliases": [
+    "essential hypertension",
+    "hypertension",
+    "I10"
+   ],
+   "codes": {
+    "ICD-10": "I10"
+   },
+   "description": "ICD-10 I10"
+  },
+  {
+   "id": "ICD10:I50",
+   "name": "Heart failure",
+   "type": "Condition",
+   "aliases": [
+    "heart failure",
+    "I50"
+   ],
+   "codes": {
+    "ICD-10": "I50"
+   },
+   "description": "ICD-10 I50"
+  },
+  {
+   "id": "ICD10:E78.5",
+   "name": "Hyperlipidemia",
+   "type": "Condition",
+   "aliases": [
+    "hyperlipidemia",
+    "E78.5"
+   ],
+   "codes": {
+    "ICD-10": "E78.5"
+   },
+   "description": "ICD-10 E78.5"
+  },
+  {
+   "id": "ICD10:Z79.01",
+   "name": "Long-term anticoagulant use",
+   "type": "Condition",
+   "aliases": [
+    "long-term anticoagulant use",
+    "Z79.01"
+   ],
+   "codes": {
+    "ICD-10": "Z79.01"
+   },
+   "description": "ICD-10 Z79.01"
+  },
+  {
+   "id": "ICD10:F32",
+   "name": "Major depressive disorder",
+   "type": "Condition",
+   "aliases": [
+    "major depressive disorder",
+    "depression",
+    "F32"
+   ],
+   "codes": {
+    "ICD-10": "F32"
+   },
+   "description": "ICD-10 F32"
+  },
+  {
+   "id": "OUTCOME:rhabdo",
+   "name": "Rhabdomyolysis",
+   "type": "Outcome",
+   "aliases": [
+    "rhabdomyolysis"
+   ],
+   "codes": {},
+   "description": "Rhabdomyolysis"
+  },
+  {
+   "id": "OUTCOME:serotonin",
+   "name": "Serotonin syndrome",
+   "type": "Outcome",
+   "aliases": [
+    "serotonin syndrome"
+   ],
+   "codes": {},
+   "description": "Serotonin syndrome"
+  },
+  {
+   "id": "OUTCOME:bleeding",
+   "name": "Major bleeding",
+   "type": "Outcome",
+   "aliases": [
+    "major bleeding",
+    "bleeding risk",
+    "bleeding"
+   ],
+   "codes": {},
+   "description": "Major bleeding"
+  },
+  {
+   "id": "OUTCOME:lactic",
+   "name": "Lactic acidosis",
+   "type": "Outcome",
+   "aliases": [
+    "lactic acidosis"
+   ],
+   "codes": {},
+   "description": "Lactic acidosis"
+  },
+  {
+   "id": "OUTCOME:qt",
+   "name": "QT prolongation",
+   "type": "Outcome",
+   "aliases": [
+    "QT prolongation"
+   ],
+   "codes": {},
+   "description": "QT prolongation"
+  },
+  {
+   "id": "CPT:85610",
+   "name": "Prothrombin time / INR test",
+   "type": "Procedure",
+   "aliases": [
+    "CPT 85610"
+   ],
+   "codes": {
+    "CPT": "85610"
+   },
+   "description": "Lab test for anticoagulation monitoring"
+  },
+  {
+   "id": "CPT:93000",
+   "name": "Electrocardiogram",
+   "type": "Procedure",
+   "aliases": [
+    "CPT 93000"
+   ],
+   "codes": {
+    "CPT": "93000"
+   },
+   "description": "12-lead ECG with interpretation"
+  },
+  {
+   "id": "CPT:83036",
+   "name": "Hemoglobin A1c test",
+   "type": "Procedure",
+   "aliases": [
+    "CPT 83036"
+   ],
+   "codes": {
+    "CPT": "83036"
+   },
+   "description": "Glycated hemoglobin assay"
+  },
+  {
+   "id": "TIER:1",
+   "name": "Formulary Tier 1",
+   "type": "Concept",
+   "aliases": [
+    "Tier 1"
+   ],
+   "codes": {},
+   "description": "Preferred generic tier"
+  },
+  {
+   "id": "TIER:2",
+   "name": "Formulary Tier 2",
+   "type": "Concept",
+   "aliases": [
+    "Tier 2"
+   ],
+   "codes": {},
+   "description": "Non-preferred generic / preferred brand tier"
+  },
+  {
+   "id": "TIER:3",
+   "name": "Formulary Tier 3",
+   "type": "Concept",
+   "aliases": [
+    "Tier 3"
+   ],
+   "codes": {},
+   "description": "Non-preferred brand tier"
+  },
+  {
+   "id": "REG:45CFR164.508",
+   "name": "45 CFR 164.508 (authorization for disclosure)",
+   "type": "Regulation",
+   "aliases": [
+    "45 CFR 164.508"
+   ],
+   "codes": {},
+   "description": "HIPAA authorization requirement"
+  },
+  {
+   "id": "REG:45CFR164.502b",
+   "name": "45 CFR 164.502(b) (minimum necessary)",
+   "type": "Regulation",
+   "aliases": [
+    "45 CFR 164.502(b)",
+    "minimum necessary standard"
+   ],
+   "codes": {},
+   "description": "HIPAA minimum necessary standard"
+  },
+  {
+   "id": "REG:45CFR164.404",
+   "name": "45 CFR 164.404 (breach notification)",
+   "type": "Regulation",
+   "aliases": [
+    "45 CFR 164.404"
+   ],
+   "codes": {},
+   "description": "HIPAA breach notification to individuals"
+  },
+  {
+   "id": "CONCEPT:PHI",
+   "name": "Protected health information",
+   "type": "Concept",
+   "aliases": [
+    "protected health information",
+    "PHI"
+   ],
+   "codes": {},
+   "description": "Individually identifiable health information"
+  }
+ ]
+}

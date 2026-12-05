@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healthcare Graph RAG - PwC Advisory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Healthcare Graph RAG <small>Clinical &amp; Regulatory AI Engine</small></h1>
+  <div class="ctl">
+    <label>Tenant <input id="tenant" value="hospital_A" size="12"></label>
+    <label>API key <input id="apikey" type="password" size="10" placeholder="optional"></label>
+    <label>Admin key <input id="adminkey" type="password" size="10" placeholder="optional"></label>
+  </div>
+</header>
+<nav id="tabs">
+  <button data-tab="query" class="on">Query</button>
+  <button data-tab="graph">3D Knowledge Graph</button>
+  <button data-tab="dag">LangGraph DAG</button>
+  <button data-tab="ops">Observability / SRE / RCA</button>
+</nav>
+
+<section id="query" class="tab on">
+  <div class="row">
+    <textarea id="q" rows="3" maxlength="2000" placeholder="e.g. Patient on Empagliflozin has CKD stage 3 - is prior authorization or step therapy required?"></textarea>
+    <div class="col">
+      <label>max_hops <select id="hops"><option>1</option><option selected>2</option><option>3</option></select></label>
+      <button id="ask">Ask</button>
+      <div class="samples" id="samples"></div>
+    </div>
+  </div>
+  <div id="result" hidden>
+    <div class="badges" id="badges"></div>
+    <h3>Answer</h3><pre id="answer"></pre>
+    <h3>Evidence used</h3><ul id="evidence"></ul>
+    <h3>Stage latency (ms) &amp; tokens</h3><pre id="stages"></pre>
+  </div>
+</section>
+
+<section id="graph" class="tab">
+  <p class="hint">Drag to rotate, wheel to zoom. Entities from your last query are highlighted. Hover a node for details.</p>
+  <canvas id="cv" width="1100" height="600"></canvas>
+  <div id="legend"></div><div id="tip"></div>
+</section>
+
+<section id="dag" class="tab"><p class="hint">Compiled LangGraph topology. Dashed = conditional edge. Cycle: verify &rarr; expand &rarr; retrieve.</p><svg id="dagsvg" width="1100" height="640"></svg></section>
+
+<section id="ops" class="tab">
+  <div class="row"><button id="refresh">Refresh</button><button id="runrca">Run RCA now</button><label><input type="checkbox" id="auto"> auto-refresh 5s</label></div>
+  <div id="kpis" class="cards"></div>
+  <div class="row top">
+    <div class="panel"><h3>SRE agent</h3><pre id="sre"></pre><h3>Guard (Red Team)</h3><pre id="guard"></pre></div>
+    <div class="panel"><h3>Hyper-parameters</h3><div id="params"></div></div>
+  </div>
+  <div class="panel"><h3>Incidents</h3><ul id="incidents"></ul></div>
+  <div class="panel"><h3>Latest RCA report</h3><pre id="rca">No report yet.</pre></div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

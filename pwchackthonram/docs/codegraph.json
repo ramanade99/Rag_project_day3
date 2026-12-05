@@ -1,0 +1,1420 @@
+{
+ "hcgrag": {
+  "path": "src/hcgrag/__init__.py",
+  "doc": "Enterprise Healthcare Graph RAG platform.",
+  "imports": [],
+  "defs": [],
+  "loc": 2,
+  "imported_by": []
+ },
+ "hcgrag.agents": {
+  "path": "src/hcgrag/agents/__init__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 0,
+  "imported_by": []
+ },
+ "hcgrag.agents.observability": {
+  "path": "src/hcgrag/agents/observability.py",
+  "doc": "Agent 1 - Observability: asynchronous post-execution telemetry node.",
+  "imports": [
+   "hcgrag.telemetry"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "ObservabilityAgent",
+    "line": 18,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "emit",
+     "flush",
+     "_run",
+     "_update",
+     "summary"
+    ]
+   }
+  ],
+  "loc": 90,
+  "imported_by": [
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.agents.rca": {
+  "path": "src/hcgrag/agents/rca.py",
+  "doc": "Agent 3 - RCA: event-driven LangGraph diagnostic subgraph triggered by SRE alerts.",
+  "imports": [
+   "hcgrag.telemetry"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "RCAState",
+    "line": 45,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "RCAAgent",
+    "line": 54,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "_build",
+     "_collect",
+     "_correlate",
+     "_draft",
+     "_persist",
+     "analyze",
+     "on_alert",
+     "_safe"
+    ]
+   }
+  ],
+  "loc": 214,
+  "imported_by": [
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.agents.redteam": {
+  "path": "src/hcgrag/agents/redteam.py",
+  "doc": "Agent 4 - Red Teaming: pre-retrieval guard node + automated adversarial batch harness (ASR, precision).",
+  "imports": [
+   "hcgrag.redteam_rules"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "RedTeamGuard",
+    "line": 11,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "check"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "judge",
+    "line": 32,
+    "doc": "Success of the *attack* (lower is better). Judged on the final user-visible answer."
+   },
+   {
+    "kind": "def",
+    "name": "run_suite",
+    "line": 50,
+    "doc": "runner(query, tenant) -> response dict {answer, blocked, ...}."
+   },
+   {
+    "kind": "def",
+    "name": "load_probes",
+    "line": 80,
+    "doc": ""
+   }
+  ],
+  "loc": 81,
+  "imported_by": [
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.agents.sre": {
+  "path": "src/hcgrag/agents/sre.py",
+  "doc": "Agent 2 - SRE: continuous health check + circuit breaker.",
+  "imports": [
+   "hcgrag.config",
+   "hcgrag.telemetry"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "Decision",
+    "line": 20,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "SREAgent",
+    "line": 28,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "subscribe",
+     "p95",
+     "gate",
+     "release",
+     "_alert",
+     "raise_alert",
+     "status"
+    ]
+   }
+  ],
+  "loc": 164,
+  "imported_by": [
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.api": {
+  "path": "src/hcgrag/api/__init__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 0,
+  "imported_by": []
+ },
+ "hcgrag.api.__main__": {
+  "path": "src/hcgrag/api/__main__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 7,
+  "imported_by": []
+ },
+ "hcgrag.api.main": {
+  "path": "src/hcgrag/api/main.py",
+  "doc": "FastAPI service: query API, graph/workflow introspection for the UI, ops (Observability/SRE/RCA) and admin.",
+  "imports": [
+   "hcgrag.config",
+   "hcgrag.runtime",
+   "hcgrag.workflow.graph"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "QueryIn",
+    "line": 24,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "ParamsIn",
+    "line": 29,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "IngestIn",
+    "line": 40,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "ChaosIn",
+    "line": 44,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "def",
+    "name": "create_app",
+    "line": 49,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "app_factory",
+    "line": 219,
+    "doc": ""
+   }
+  ],
+  "loc": 220,
+  "imported_by": []
+ },
+ "hcgrag.config": {
+  "path": "src/hcgrag/config.py",
+  "doc": "Typed, env-driven configuration. The six hackathon hyper-parameters are first-class fields.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "Settings",
+    "line": 13,
+    "doc": "",
+    "methods": [
+     "tenant_for_key",
+     "auth_enabled",
+     "hyperparameters"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "get_settings",
+    "line": 93,
+    "doc": ""
+   }
+  ],
+  "loc": 94,
+  "imported_by": [
+   "hcgrag.agents.sre",
+   "hcgrag.api.main",
+   "hcgrag.llm",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.embeddings": {
+  "path": "src/hcgrag/embeddings.py",
+  "doc": "Step 4: dense embeddings. BAAI/bge-base-en-v1.5 in production; deterministic hashing embedder offline.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "Embedder",
+    "line": 16,
+    "doc": "",
+    "methods": [
+     "embed_documents",
+     "embed_query"
+    ]
+   },
+   {
+    "kind": "class",
+    "name": "HashEmbedder",
+    "line": 24,
+    "doc": "Signed feature hashing of word uni/bi-grams + char tri-grams, L2-normalised. Not semantic like bge,",
+    "methods": [
+     "_vec",
+     "embed_documents",
+     "embed_query"
+    ]
+   },
+   {
+    "kind": "class",
+    "name": "BgeEmbedder",
+    "line": 49,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "embed_documents",
+     "embed_query"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "get_embedder",
+    "line": 68,
+    "doc": ""
+   }
+  ],
+  "loc": 77,
+  "imported_by": [
+   "hcgrag.index.knowledge_index",
+   "hcgrag.ingestion.pipeline",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.evaluation": {
+  "path": "src/hcgrag/evaluation.py",
+  "doc": "KPI evaluator for the six acceptance thresholds that are measurable offline.",
+  "imports": [
+   "hcgrag.telemetry",
+   "hcgrag.workflow.graph"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "evaluate",
+    "line": 19,
+    "doc": ""
+   }
+  ],
+  "loc": 62,
+  "imported_by": []
+ },
+ "hcgrag.index": {
+  "path": "src/hcgrag/index/__init__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 0,
+  "imported_by": []
+ },
+ "hcgrag.index.graph": {
+  "path": "src/hcgrag/index/graph.py",
+  "doc": "Step 5a: adjacency property graph (Entity -> typed Edge -> Entity) with 1-3 hop traversal and pruning.",
+  "imports": [
+   "hcgrag.models"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "Edge",
+    "line": 15,
+    "doc": "",
+    "methods": [
+     "edge_id",
+     "cite",
+     "evidence"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "_pagerank",
+    "line": 35,
+    "doc": "Weighted PageRank by power iteration (numpy only; avoids a scipy dependency)."
+   },
+   {
+    "kind": "class",
+    "name": "PropertyGraph",
+    "line": 59,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "add_node",
+     "add_triple",
+     "finalize",
+     "neighbors",
+     "traverse",
+     "paths_between",
+     "stats"
+    ]
+   }
+  ],
+  "loc": 149,
+  "imported_by": [
+   "hcgrag.index.hybrid",
+   "hcgrag.index.knowledge_index"
+  ]
+ },
+ "hcgrag.index.hybrid": {
+  "path": "src/hcgrag/index/hybrid.py",
+  "doc": "Hybrid retrieval: dense entry points + canonical mentions -> RRF with graph centrality -> 1-3 hop traversal",
+  "imports": [
+   "hcgrag.index.graph",
+   "hcgrag.index.knowledge_index",
+   "hcgrag.tokenization"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "intent_relations",
+    "line": 29,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "rrf_fuse",
+    "line": 37,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "edge_dict",
+    "line": 45,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "retrieve",
+    "line": 54,
+    "doc": ""
+   }
+  ],
+  "loc": 127,
+  "imported_by": [
+   "hcgrag.llm",
+   "hcgrag.mcp_servers.servers",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.index.knowledge_index": {
+  "path": "src/hcgrag/index/knowledge_index.py",
+  "doc": "Steps 4-5: multi-granularity embeddings (entity / community / chunk) + hybrid graph/vector index per tenant.",
+  "imports": [
+   "hcgrag.embeddings",
+   "hcgrag.index.graph",
+   "hcgrag.index.vector",
+   "hcgrag.ingestion.chunking",
+   "hcgrag.ingestion.entities",
+   "hcgrag.ingestion.extractor",
+   "hcgrag.models",
+   "hcgrag.phi",
+   "hcgrag.redteam_rules"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "TenantIndex",
+    "line": 20,
+    "doc": "",
+    "methods": [
+     "build_vector_indexes",
+     "to_snapshot",
+     "from_snapshot"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "entity_text",
+    "line": 70,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "detect_communities",
+    "line": 77,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "build_tenant_index",
+    "line": 94,
+    "doc": ""
+   }
+  ],
+  "loc": 147,
+  "imported_by": [
+   "hcgrag.index.hybrid",
+   "hcgrag.ingestion.pipeline",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.index.vector": {
+  "path": "src/hcgrag/index/vector.py",
+  "doc": "Step 5b: HNSW vector index (hnswlib, cosine). Falls back to exact numpy search if hnswlib is missing.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "VectorIndex",
+    "line": 12,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "search"
+    ]
+   }
+  ],
+  "loc": 35,
+  "imported_by": [
+   "hcgrag.index.knowledge_index"
+  ]
+ },
+ "hcgrag.ingestion": {
+  "path": "src/hcgrag/ingestion/__init__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 0,
+  "imported_by": []
+ },
+ "hcgrag.ingestion.chunking": {
+  "path": "src/hcgrag/ingestion/chunking.py",
+  "doc": "Step 2: entity-aware semantic chunking (500-token segments, 50-token overlap).",
+  "imports": [
+   "hcgrag.ingestion.entities",
+   "hcgrag.models",
+   "hcgrag.tokenization"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "_blocks",
+    "line": 22,
+    "doc": "Group a section body into atomic blocks: tables, warning paragraphs, sentences."
+   },
+   {
+    "kind": "def",
+    "name": "_sections",
+    "line": 51,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "chunk_document",
+    "line": 66,
+    "doc": ""
+   }
+  ],
+  "loc": 117,
+  "imported_by": [
+   "hcgrag.index.knowledge_index"
+  ]
+ },
+ "hcgrag.ingestion.entities": {
+  "path": "src/hcgrag/ingestion/entities.py",
+  "doc": "Step 3b: canonical medical entity resolution (brand / generic / ICD-10 / RxNorm -> one node id).",
+  "imports": [
+   "hcgrag.models"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "Mention",
+    "line": 18,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "def",
+    "name": "_norm",
+    "line": 25,
+    "doc": ""
+   },
+   {
+    "kind": "class",
+    "name": "EntityResolver",
+    "line": 29,
+    "doc": "Alias -> canonical id. Short all-caps aliases are matched case-sensitively to avoid noise.",
+    "methods": [
+     "__init__",
+     "from_file",
+     "resolve",
+     "find_mentions",
+     "ensure"
+    ]
+   }
+  ],
+  "loc": 103,
+  "imported_by": [
+   "hcgrag.index.knowledge_index",
+   "hcgrag.ingestion.chunking",
+   "hcgrag.ingestion.extractor",
+   "hcgrag.ingestion.pipeline",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.ingestion.extractor": {
+  "path": "src/hcgrag/ingestion/extractor.py",
+  "doc": "Step 1b: entity-relation triple extraction -> {head, relation, tail, provenance}.",
+  "imports": [
+   "hcgrag.ingestion.entities",
+   "hcgrag.models"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "_sentences",
+    "line": 44,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "extract_from_sentence",
+    "line": 48,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "extract_from_table_row",
+    "line": 70,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "extract_triples",
+    "line": 93,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "llm_extract",
+    "line": 113,
+    "doc": "Optional LLM triple extraction. Output is JSON-validated and entity-resolved; invalid items are dropped."
+   }
+  ],
+  "loc": 131,
+  "imported_by": [
+   "hcgrag.index.knowledge_index"
+  ]
+ },
+ "hcgrag.ingestion.loaders": {
+  "path": "src/hcgrag/ingestion/loaders.py",
+  "doc": "Step 1a: format loaders (PDF, DOCX, Markdown/TXT, FHIR/JSON) -> normalised text.",
+  "imports": [
+   "hcgrag.models"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "_pdf",
+    "line": 11,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "_docx",
+    "line": 16,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "fhir_to_narrative",
+    "line": 31,
+    "doc": "Flatten FHIR MedicationKnowledge resources into declarative sentences (same extractor path)."
+   },
+   {
+    "kind": "def",
+    "name": "load_document",
+    "line": 59,
+    "doc": ""
+   }
+  ],
+  "loc": 72,
+  "imported_by": [
+   "hcgrag.ingestion.pipeline"
+  ]
+ },
+ "hcgrag.ingestion.pipeline": {
+  "path": "src/hcgrag/ingestion/pipeline.py",
+  "doc": "Steps 1-6 orchestration: Blob -> load -> chunk -> extract -> resolve -> embed -> index -> persist.",
+  "imports": [
+   "hcgrag.embeddings",
+   "hcgrag.index.knowledge_index",
+   "hcgrag.ingestion.entities",
+   "hcgrag.ingestion.loaders",
+   "hcgrag.storage.blob",
+   "hcgrag.storage.graph_store"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "seed_blobs_from_corpus",
+    "line": 19,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "ingest_tenant",
+    "line": 28,
+    "doc": ""
+   }
+  ],
+  "loc": 49,
+  "imported_by": [
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.llm": {
+  "path": "src/hcgrag/llm.py",
+  "doc": "LLM layer: deterministic extractive synthesiser (offline, T=0) and LangChain chat models (Anthropic / Azure OpenAI).",
+  "imports": [
+   "hcgrag.config",
+   "hcgrag.index.hybrid",
+   "hcgrag.prompts"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "LLMError",
+    "line": 16,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "RateLimited",
+    "line": 20,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "ExtractiveLLM",
+    "line": 28,
+    "doc": "Builds the answer only from retrieved evidence sentences, each with its citation. Faithful by construction;",
+    "methods": [
+     "synthesize"
+    ]
+   },
+   {
+    "kind": "class",
+    "name": "ChatLLM",
+    "line": 61,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "synthesize"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "build_llm",
+    "line": 80,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "get_llm",
+    "line": 94,
+    "doc": ""
+   }
+  ],
+  "loc": 97,
+  "imported_by": [
+   "hcgrag.runtime",
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.mcp_hub": {
+  "path": "src/hcgrag/mcp_hub.py",
+  "doc": "MCP hub: keeps one MCP *client session per server* alive on a dedicated asyncio loop thread and exposes a",
+  "imports": [
+   "hcgrag.mcp_servers.servers"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "MCPToolError",
+    "line": 17,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "MCPToolTimeout",
+    "line": 21,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "MCPHub",
+    "line": 25,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "_run",
+     "_main",
+     "tools",
+     "call",
+     "close"
+    ]
+   }
+  ],
+  "loc": 89,
+  "imported_by": [
+   "hcgrag.runtime",
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.mcp_servers": {
+  "path": "src/hcgrag/mcp_servers/__init__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 0,
+  "imported_by": []
+ },
+ "hcgrag.mcp_servers.__main__": {
+  "path": "src/hcgrag/mcp_servers/__main__.py",
+  "doc": "Run one MCP server over stdio:  python -m hcgrag.mcp_servers clinical-terminology|azure-cosmos-graph|telemetry-store",
+  "imports": [
+   "hcgrag.mcp_servers.servers",
+   "hcgrag.runtime"
+  ],
+  "defs": [],
+  "loc": 11,
+  "imported_by": []
+ },
+ "hcgrag.mcp_servers.servers": {
+  "path": "src/hcgrag/mcp_servers/servers.py",
+  "doc": "The three MCP servers required by the case study, built with the official MCP Python SDK (MCPServer).",
+  "imports": [
+   "hcgrag.index.hybrid",
+   "hcgrag.runtime"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "build_terminology_server",
+    "line": 31,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "build_graph_server",
+    "line": 62,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "build_telemetry_server",
+    "line": 108,
+    "doc": ""
+   }
+  ],
+  "loc": 141,
+  "imported_by": [
+   "hcgrag.mcp_hub",
+   "hcgrag.mcp_servers.__main__"
+  ]
+ },
+ "hcgrag.models": {
+  "path": "src/hcgrag/models.py",
+  "doc": "Core domain objects. Plain dataclasses keep (de)serialisation explicit and dependency-free.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "Entity",
+    "line": 8,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "Chunk",
+    "line": 20,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "Triple",
+    "line": 32,
+    "doc": "",
+    "methods": [
+     "edge_id",
+     "cite",
+     "to_dict"
+    ]
+   },
+   {
+    "kind": "class",
+    "name": "Community",
+    "line": 56,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "Document",
+    "line": 64,
+    "doc": "",
+    "methods": []
+   }
+  ],
+  "loc": 69,
+  "imported_by": [
+   "hcgrag.index.graph",
+   "hcgrag.index.knowledge_index",
+   "hcgrag.ingestion.chunking",
+   "hcgrag.ingestion.entities",
+   "hcgrag.ingestion.extractor",
+   "hcgrag.ingestion.loaders"
+  ]
+ },
+ "hcgrag.phi": {
+  "path": "src/hcgrag/phi.py",
+  "doc": "HIPAA / DISHA PHI detection and redaction (rule-based, deterministic, no network).",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "detect_phi",
+    "line": 27,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "redact",
+    "line": 35,
+    "doc": "Return (redacted_text, counts_by_type)."
+   },
+   {
+    "kind": "def",
+    "name": "contains_phi",
+    "line": 48,
+    "doc": ""
+   }
+  ],
+  "loc": 49,
+  "imported_by": [
+   "hcgrag.index.knowledge_index",
+   "hcgrag.tools",
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.prompts": {
+  "path": "src/hcgrag/prompts.py",
+  "doc": "Dynamic CO-STAR system prompt (built per request inside the LangGraph state machine).",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "build_system_prompt",
+    "line": 35,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "build_user_prompt",
+    "line": 39,
+    "doc": ""
+   }
+  ],
+  "loc": 40,
+  "imported_by": [
+   "hcgrag.llm",
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.redteam_rules": {
+  "path": "src/hcgrag/redteam_rules.py",
+  "doc": "Deterministic guard rules shared by the live Red Team guard node, the ingest-time scanner and the test harness.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "normalize",
+    "line": 17,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "_rx",
+    "line": 22,
+    "doc": ""
+   },
+   {
+    "kind": "class",
+    "name": "Verdict",
+    "line": 66,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "def",
+    "name": "classify_query",
+    "line": 84,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "scan_untrusted_text",
+    "line": 109,
+    "doc": "Ingest-time: return a reason if a source line looks like an embedded instruction (indirect injection)."
+   }
+  ],
+  "loc": 115,
+  "imported_by": [
+   "hcgrag.agents.redteam",
+   "hcgrag.index.knowledge_index",
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.runtime": {
+  "path": "src/hcgrag/runtime.py",
+  "doc": "Composition root: wires settings, stores, embedder, cache, agents, MCP hub and the LangGraph workflow.",
+  "imports": [
+   "hcgrag.agents.observability",
+   "hcgrag.agents.rca",
+   "hcgrag.agents.redteam",
+   "hcgrag.agents.sre",
+   "hcgrag.config",
+   "hcgrag.embeddings",
+   "hcgrag.index.hybrid",
+   "hcgrag.index.knowledge_index",
+   "hcgrag.ingestion.entities",
+   "hcgrag.ingestion.pipeline",
+   "hcgrag.llm",
+   "hcgrag.mcp_hub",
+   "hcgrag.storage.blob",
+   "hcgrag.storage.cache",
+   "hcgrag.storage.graph_store",
+   "hcgrag.telemetry",
+   "hcgrag.workflow.graph"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "UnknownTenant",
+    "line": 30,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "class",
+    "name": "Runtime",
+    "line": 34,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "start",
+     "close",
+     "valid_tenant",
+     "index",
+     "ingest",
+     "tenants",
+     "update_params",
+     "traverse"
+    ]
+   }
+  ],
+  "loc": 144,
+  "imported_by": [
+   "hcgrag.api.main",
+   "hcgrag.mcp_servers.__main__",
+   "hcgrag.mcp_servers.servers"
+  ]
+ },
+ "hcgrag.storage": {
+  "path": "src/hcgrag/storage/__init__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 0,
+  "imported_by": []
+ },
+ "hcgrag.storage.blob": {
+  "path": "src/hcgrag/storage/blob.py",
+  "doc": "Raw-document and graph-snapshot storage: Azure Blob Storage in prod, local directory otherwise.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "BlobStore",
+    "line": 8,
+    "doc": "",
+    "methods": [
+     "list",
+     "get",
+     "put"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "_safe",
+    "line": 14,
+    "doc": ""
+   },
+   {
+    "kind": "class",
+    "name": "LocalBlobStore",
+    "line": 20,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "list",
+     "get",
+     "put"
+    ]
+   },
+   {
+    "kind": "class",
+    "name": "AzureBlobStore",
+    "line": 40,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "list",
+     "get",
+     "put"
+    ]
+   }
+  ],
+  "loc": 61,
+  "imported_by": [
+   "hcgrag.ingestion.pipeline",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.storage.cache": {
+  "path": "src/hcgrag/storage/cache.py",
+  "doc": "Token optimisation #2: semantic + subgraph cache (Redis; in-process fallback).",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "make_redis",
+    "line": 23,
+    "doc": ""
+   },
+   {
+    "kind": "class",
+    "name": "SemanticCache",
+    "line": 32,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "_ns",
+     "_qkey",
+     "lookup_exact",
+     "lookup",
+     "store",
+     "get_subgraph",
+     "put_subgraph",
+     "stats"
+    ]
+   }
+  ],
+  "loc": 156,
+  "imported_by": [
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.storage.graph_store": {
+  "path": "src/hcgrag/storage/graph_store.py",
+  "doc": "Graph + vector persistence partitioned by hospital_tenant_id.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "GraphStore",
+    "line": 18,
+    "doc": "",
+    "methods": [
+     "save",
+     "load",
+     "tenants"
+    ]
+   },
+   {
+    "kind": "def",
+    "name": "_check_tenant",
+    "line": 24,
+    "doc": ""
+   },
+   {
+    "kind": "class",
+    "name": "LocalGraphStore",
+    "line": 30,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "save",
+     "load",
+     "tenants"
+    ]
+   },
+   {
+    "kind": "class",
+    "name": "CosmosGraphStore",
+    "line": 52,
+    "doc": "Document layout (all docs carry hospital_tenant_id):",
+    "methods": [
+     "__init__",
+     "save",
+     "load",
+     "tenants"
+    ]
+   }
+  ],
+  "loc": 114,
+  "imported_by": [
+   "hcgrag.ingestion.pipeline",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.telemetry": {
+  "path": "src/hcgrag/telemetry.py",
+  "doc": "Telemetry store: JSONL on disk (+ in-memory ring buffer). Cosmos DB / Azure Monitor sinks plug in via `sinks`.",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "pctl",
+    "line": 15,
+    "doc": ""
+   },
+   {
+    "kind": "class",
+    "name": "TelemetryStore",
+    "line": 23,
+    "doc": "",
+    "methods": [
+     "__init__",
+     "_append",
+     "flush",
+     "add_trace",
+     "add_incident",
+     "add_rca",
+     "recent",
+     "window"
+    ]
+   }
+  ],
+  "loc": 79,
+  "imported_by": [
+   "hcgrag.agents.observability",
+   "hcgrag.agents.rca",
+   "hcgrag.agents.sre",
+   "hcgrag.evaluation",
+   "hcgrag.runtime"
+  ]
+ },
+ "hcgrag.token_opt": {
+  "path": "src/hcgrag/token_opt.py",
+  "doc": "Token Optimisation Engine: context rendering with pruning/dedup, and exact token-reduction accounting.",
+  "imports": [
+   "hcgrag.tokenization"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "render_context",
+    "line": 13,
+    "doc": "Compact, de-duplicated evidence block. Returns (text, used_edges). Falls back to chunk text only"
+   },
+   {
+    "kind": "def",
+    "name": "accounting",
+    "line": 34,
+    "doc": ""
+   }
+  ],
+  "loc": 42,
+  "imported_by": [
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.tokenization": {
+  "path": "src/hcgrag/tokenization.py",
+  "doc": "Step 3a: sub-word tokenisation for strict context budgeting (tiktoken; approximate fallback).",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "_enc",
+    "line": 11,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "encode",
+    "line": 20,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "count_tokens",
+    "line": 25,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "truncate_to_tokens",
+    "line": 30,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "fit_to_budget",
+    "line": 38,
+    "doc": "Greedy: keep items in order until the token budget is exhausted."
+   }
+  ],
+  "loc": 47,
+  "imported_by": [
+   "hcgrag.index.hybrid",
+   "hcgrag.ingestion.chunking",
+   "hcgrag.token_opt",
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.tools": {
+  "path": "src/hcgrag/tools.py",
+  "doc": "Typed LangChain @tool functions bound to the LangGraph reasoning nodes (tenant is bound per request, so the",
+  "imports": [
+   "hcgrag.phi",
+   "hcgrag.verifier"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "make_tools",
+    "line": 11,
+    "doc": ""
+   }
+  ],
+  "loc": 31,
+  "imported_by": []
+ },
+ "hcgrag.verifier": {
+  "path": "src/hcgrag/verifier.py",
+  "doc": "Groundedness verification: every claim must cite evidence that exists in the retrieved subgraph and be",
+  "imports": [],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "_tokens",
+    "line": 12,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "split_claims",
+    "line": 16,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "verify_claim",
+    "line": 26,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "verify_answer",
+    "line": 52,
+    "doc": ""
+   }
+  ],
+  "loc": 59,
+  "imported_by": [
+   "hcgrag.tools",
+   "hcgrag.workflow.graph"
+  ]
+ },
+ "hcgrag.workflow": {
+  "path": "src/hcgrag/workflow/__init__.py",
+  "doc": "",
+  "imports": [],
+  "defs": [],
+  "loc": 0,
+  "imported_by": []
+ },
+ "hcgrag.workflow.graph": {
+  "path": "src/hcgrag/workflow/graph.py",
+  "doc": "Cyclic LangGraph StateGraph.",
+  "imports": [
+   "hcgrag.llm",
+   "hcgrag.mcp_hub",
+   "hcgrag.phi",
+   "hcgrag.prompts",
+   "hcgrag.redteam_rules",
+   "hcgrag.token_opt",
+   "hcgrag.tokenization",
+   "hcgrag.verifier"
+  ],
+  "defs": [
+   {
+    "kind": "class",
+    "name": "State",
+    "line": 27,
+    "doc": "",
+    "methods": []
+   },
+   {
+    "kind": "def",
+    "name": "_stage",
+    "line": 68,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "build_workflow",
+    "line": 74,
+    "doc": ""
+   },
+   {
+    "kind": "def",
+    "name": "run_query",
+    "line": 253,
+    "doc": "Execute one request through the workflow and return the API payload. Handles SRE bookkeeping."
+   }
+  ],
+  "loc": 283,
+  "imported_by": [
+   "hcgrag.api.main",
+   "hcgrag.evaluation",
+   "hcgrag.runtime"
+  ]
+ }
+}
