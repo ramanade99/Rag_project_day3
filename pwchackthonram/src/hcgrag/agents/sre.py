@@ -103,6 +103,14 @@ class SREAgent:
                 self.counters["fallback_routes"] += 1
         return d
 
+    def shed_at_edge(self, inflight: int) -> None:
+        with self.lock:
+            self.counters["shed_requests"] += 1
+            self.counters["edge_503"] = self.counters.get("edge_503", 0) + 1
+        self._alert("overload_shedding", "critical",
+                    f"admission control: in-flight {inflight} >= {self.s.sre_admit_limit}; returning 503 + Retry-After",
+                    {"inflight": inflight, "p95_ms": self.p95()})
+
     def release(self, latency_ms: float, ok: bool, *, cache_hit: bool = False, rate_limited: bool = False,
                 cosmos_throttled: bool = False) -> None:
         now = time.time()

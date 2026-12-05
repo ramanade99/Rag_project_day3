@@ -50,7 +50,15 @@ class BgeEmbedder:
     dim = 768
 
     def __init__(self, model: str = "BAAI/bge-base-en-v1.5"):
+        import os
+        from collections import OrderedDict
+        import threading
+        import torch
         from sentence_transformers import SentenceTransformer
+        # one intra-op thread per worker process: avoids CPU oversubscription when several workers share cores
+        torch.set_num_threads(int(os.getenv("HCG_TORCH_THREADS", "1")))
+        self._qcache: OrderedDict[str, np.ndarray] = OrderedDict()  # frequent-query embedding cache
+        self._qlock = threading.Lock()
         self.name = model
         self._m = SentenceTransformer(model)
         self.dim = self._m.get_sentence_embedding_dimension()
@@ -61,7 +69,17 @@ class BgeEmbedder:
         return np.asarray(self._m.encode(texts, normalize_embeddings=True, batch_size=32), dtype=np.float32)
 
     def embed_query(self, text: str) -> np.ndarray:
-        return np.asarray(self._m.encode(BGE_QUERY_PREFIX + text, normalize_embeddings=True), dtype=np.float32)
+        with self._qlock:
+            hit = self._qcache.get(text)
+            if hit is not None:
+                self._qcache.move_to_end(text)
+                return hit
+        v = np.asarray(self._m.encode(BGE_QUERY_PREFIX + text, normalize_embeddings=True, show_progress_bar=False), dtype=np.float32)
+        with self._qlock:
+            self._qcache[text] = v
+            while len(self._qcache) > 4096:
+                self._qcache.popitem(last=False)
+        return v
 
 
 @lru_cache

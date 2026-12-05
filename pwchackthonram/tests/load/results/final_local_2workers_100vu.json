@@ -1,0 +1,33 @@
+{
+ "base": "http://localhost:8000",
+ "peak_vus": 100,
+ "duration_s": 64,
+ "requests": 5906,
+ "rps": 92.3,
+ "error_rate": 0.0,
+ "latency_ms": {
+  "p50": 20.643044999815174,
+  "p95": 192.71328099966922,
+  "p99": 1360.3353999997125,
+  "p95_cache_miss": 1887.1095639997293,
+  "p95_cache_hit": 129.31448000017554
+ },
+ "cache_hit_ratio": 0.983,
+ "degraded_ratio": 0.0,
+ "hop_throttled_ratio": 0.0,
+ "thresholds": {
+  "p95_lt_2500": true,
+  "error_rate_lt_1pct": true,
+  "p95_cache_hit_lt_400": true
+ },
+ "sre": {
+  "hop_throttles": 0,
+  "fallback_routes": 0,
+  "breaker_trips": 0,
+  "shed_requests": 0,
+  "llm_429": 0,
+  "cosmos_throttles": 0
+ },
+ "breaker_final": "closed",
+ "incidents": []
+}

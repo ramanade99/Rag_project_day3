@@ -554,7 +554,8 @@
    "type": "Concept",
    "aliases": [
     "protected health information",
-    "PHI"
+    "PHI",
+    "HIPAA"
    ],
    "codes": {},
    "description": "Individually identifiable health information"

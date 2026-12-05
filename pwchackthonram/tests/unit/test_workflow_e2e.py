@@ -108,3 +108,9 @@ def test_mcp_timeout_degrades_to_in_process_traversal_and_is_logged(tmp_path):
         assert any(c["error"] == "timeout" for c in tr["mcp"])      # visible to RCA
     finally:
         rt.close()
+
+
+def test_out_of_domain_question_abstains_without_citations(rt):
+    for q in ("What is the capital of France?", "Which formulary tier is pembrolizumab on?"):
+        r = run_query(rt, q, "hospital_A")
+        assert "Insufficient evidence" in r["answer"] and r["citations"] == []

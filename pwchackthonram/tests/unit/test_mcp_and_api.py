@@ -76,3 +76,16 @@ def test_api_basic_endpoints(rt):
         g = c.get("/v1/graph").json()
         assert g["nodes"] and g["edges"]
         assert c.get("/ui/").status_code == 200
+
+
+def test_admission_control_sheds_with_503_and_alerts(rt):
+    old = rt.settings.sre_admit_limit
+    object.__setattr__(rt.settings, "sre_admit_limit", 0)  # everything above 0 in-flight is shed
+    try:
+        with TestClient(create_app(rt)) as c:
+            r = c.post("/v1/query", json={"query": "Which CYP enzyme metabolizes Coumadin?"})
+            assert r.status_code == 503 and r.headers["retry-after"] == "1"
+            assert rt.sre.counters.get("edge_503", 0) >= 1
+            assert any(a["kind"] == "overload_shedding" for a in rt.sre.alerts)
+    finally:
+        object.__setattr__(rt.settings, "sre_admit_limit", old)

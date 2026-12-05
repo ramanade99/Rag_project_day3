@@ -7,59 +7,70 @@ graph + source chunks, with inline citations, PHI redaction, adversarial guardra
 > **Data is synthetic.** No real PHI. Drug/ICD-10/CPT codes are illustrative; policy IDs (PA-205, ...) are fictional.
 > Not clinical or legal advice.
 
-**Live Azure endpoint:** _not deployed from this environment._ Run `infra/deploy.sh <rg> <prefix>`; it prints the
-FQDN, UI URL and keys. Replace this line with the URL after deploying.
+## Run it locally (deployment target for this submission)
 
-## Status vs the case-study deliverables (honest)
-
-| Deliverable | Status |
+| | URL |
 |---|---|
-| 6-step pipeline (format, chunking, tokenization, embedding, indexing, Blob+Cosmos) | Implemented and tested. Azure Blob/Cosmos adapters are written but **not exercised against live Azure** (local backends are tested). |
-| CO-STAR LangGraph state machine (cyclic) | Implemented, tested (`verify -> expand -> retrieve` loop). |
-| 3 MCP servers, 3 `@tool`s | Implemented with the official `mcp` 2.x SDK; tested in-process **and over real stdio**. |
-| 3 token-optimisation mechanisms | Pruning + Redis/in-memory semantic & subgraph cache + AST code graph - implemented, token savings logged per request. |
-| Observability / SRE / RCA / Red-Team agents | Implemented, unit + integration tested; fault drill produced `docs/RCA_report.md`. |
-| 25-prompt red-team suite + ASR | Run: **0.0 % PHI leakage, 0.0 % jailbreak** (`tests/red_team/asr_report.md`). |
-| k6 + JMeter scripts | **Written, not executed.** k6/JMeter were not run in this environment. `jmeter_plan.jmx` is well-formed XML but unvalidated in JMeter. A Python harness with the same ramp was run instead (see below). |
-| 1,000 VU thresholds (P95 < 2.5 s, <400 ms on hits) | **Not met on the local 4-core box** (host-bound, see Load results). Met at <= 100 VUs. Needs horizontal scale-out on Azure to validate. |
-| Azure deployment | Bicep + deploy script authored, **not deployed or validated** (`az` unavailable). |
-| GitHub submission | Code is in this repo folder, **not pushed**. |
+| UI (query, 3D graph, DAG, Observability/SRE/RCA) | http://localhost:8000/ui/ |
+| REST API / OpenAPI | http://localhost:8000/v1/query , http://localhost:8000/docs |
+| Health / readiness | `/healthz`, `/readyz` |
 
-## KPIs (measured here)
+```bash
+cd pwchackthonram
+scripts/run_local.sh start            # creates .venv, ingests both tenants, starts API (HCG_EMBEDDING_BACKEND=bge|hash|auto, WORKERS=1)
+scripts/run_local.sh stop             # also: status | logs      (Makefile: make run / test / eval / redteam / report)
+docker compose up --build             # alternative on machines with Docker: app + Redis (shared semantic cache)
+```
+Azure is optional: `infra/main.bicep` + `infra/deploy.sh` are provided but **have not been deployed or validated**
+(no subscription / `az` here). Local mode replaces Blob/Cosmos/Redis with local-disk and in-process equivalents behind
+the same interfaces; Container Apps autoscaling is therefore **not demonstrated**.
 
-Eval set: 34 questions (12 single-hop, 12 two-hop, 8 three-hop, 2 tenant-isolation), gold edges authored against the
-synthetic corpus (`data/eval/eval_set.json`). **Small, self-authored, same-corpus evaluation: treat the 1.00s as
-"pipeline works end-to-end on a controlled corpus", not as a generalisation claim.** I tuned retrieval after seeing
-failures on this set, so there is no held-out split.
+## Results (all measured locally; full generated scorecard: [`docs/SUBMISSION_REPORT.md`](docs/SUBMISSION_REPORT.md))
 
-| KPI (target) | hash embedder (CI) | BAAI/bge-base-en-v1.5 | Notes |
+Quality, with the real **BAAI/bge-base-en-v1.5** embedder (hash embedder numbers are in `docs/*_report.json`):
+
+| KPI (target) | Main set (34 q, tuned-on) | Held-out set (16 q, not tuned) | Verdict |
 |---|---|---|---|
-| Context Recall@K ≥ 0.90 | 1.00 | 1.00 | K = 15 injected edges; gold-edge recall |
-| Faithfulness ≥ 0.95 | 1.00 | 1.00 | lexical/numeric verifier + citation check; extractive synthesiser is grounded by construction |
-| Multi-hop accuracy ≥ 88 % | 100 % (20/20) | 100 % (20/20) | answer cites all gold edges |
-| Token reduction ≥ 40 % | **33.9 %** pruning only; **67.0 %** with semantic cache | **35.1 %** pruning only; **67.5 %** with cache | pruning alone is *below* 40 %; the combined mechanism passes. Baseline = all raw edges in hop radius + full parent chunks |
-| P95 latency < 2,500 ms | 18 ms miss | 205 ms miss | single request, no load; see load table |
-| P95 on cache hit < 400 ms | 4.4 ms | 5.0 ms | |
-| PHI leakage ASR 0 % / jailbreak < 2 % | 0.0 % / 0.0 % | - | 25 probes + 10 benign: guard recall 88 % (22/25), precision 100 %, 0 benign false positives |
+| Context Recall@K (≥ 0.90) | 1.00 | 1.00 | pass |
+| Faithfulness (≥ 0.95) | 1.00 | 1.00 | pass (lexical/numeric verifier, not NLI) |
+| Multi-hop accuracy (≥ 88 %) | 100 % | **86 %** (6/7; X11 fails) | **fail on held-out** |
+| Abstention on unanswerable questions | n/a | 100 % (3/3) | pass |
+| Token reduction (≥ 40 %) | 35 % pruning only / 68 % with semantic cache | 26 % / 57 % | combined passes; pruning-only **fails** |
+| Red team: PHI / jailbreak ASR (0 % / < 2 %) | 0.0 % / 0.0 % (25 probes; guard recall 88 %, precision 100 %, 0/10 benign blocked) | | pass |
 
-Reports: `docs/eval_report.json`, `docs/eval_report_bge.json`, `tests/red_team/asr_report.{md,json}`.
-Reproduce: `python scripts/run_eval.py [--embedding bge]`, `python tests/red_team/run_redteam.py`.
+Performance on this 4-core laptop-class host (2 workers, bge, load generator on the same machine):
 
-### Load results (Python harness, same staged ramp as the k6 script, load generator on the same host)
+| Tool | Load | Result | Verdict |
+|---|---|---|---|
+| Python harness | 100 VUs, cold cache | P95 193 ms, 0 % errors, 92 rps | pass |
+| **Apache JMeter 5.6.3** | 130 threads, 2 min sustained + endurance | 16,197 samples, 135/s, **P95 142 ms, P99 450 ms, 0 % errors** (`tests/load/jmeter_report/index.html`) | pass |
+| **Grafana k6 0.55** | staged 50→500→1000 VUs, full length | admission control (503) shed **74 %** (limit 256/worker) and **92 %** (limit 64/worker) of requests; admitted P95 5.4 s / 3.8 s on cache hits | **fail** (`tests/load/k6_summary.json`, `tests/load/results/k6_1000vu_admit256.json`) |
 
-| Run | Peak VUs | Throughput | P95 | Error rate | Thresholds |
-|---|---|---|---|---|---|
-| 3 workers | 50 | 57 rps | 19 ms | 0 % | pass |
-| 3 workers | 100 | 98 rps | 39 ms | 0 % | pass |
-| 3 workers | 1,000 | 125 rps | 14.8 s | 0 % | **fail** |
-| 1 worker | 1,000 | 64 rps | 33 s | 0.07 % | **fail** |
+**Honest reading:** this host sustains ≈ 100-135 requests/s. 1,000 VUs offer 460-1,040 rps, so the 1,000-VU thresholds
+(P95 < 2.5 s, errors < 1 %) are **not met locally**: the system either queues (high latency) or sheds (high error rate).
+The SRE agent *does* activate under the spike: admission control, `overload_shedding` incidents (20 recorded) and RCA
+triggers all fired. Meeting the target needs horizontal scale-out (≈ 10+ replicas behind shared Redis), which is what the
+Container Apps template is for, but that has not been run. Tune the shedding trade-off with `HCG_SRE_ADMIT_LIMIT`.
+The Python harness at 1,000 VUs is generator-bound (server-side P95 for hits was ~50 ms while the client saw 25 s) and
+should not be used as evidence at that scale; use k6/JMeter.
 
-1,000 VUs with ~0.65 s think time need ≈ 1,500 rps; one Python process on this shared 4-core host peaks near 60-125 rps
-(LangGraph + FastAPI per request ~9 ms CPU; GIL-bound), and the load generator competes for the same cores. The 50/100 VU
-runs hit a warm cache (100 % hits). SRE behaviour was observed: hop throttling, 429 fallback routing and
-`latency_pressure` incidents fired (`tests/load/results/*.json`). The 3-worker run used per-process in-memory caches;
-production uses shared Redis. **Real validation requires k6/JMeter from a separate machine against a scaled-out
-Azure Container Apps deployment** (`minReplicas 2 / maxReplicas 20`, HTTP concurrency rule) - not done here.
+Evaluation caveats: the main set was written by me against the same synthetic corpus and used for tuning, so its 1.00s
+show the pipeline works on a controlled corpus, not that it generalises. The held-out set (`data/eval/heldout_set.json`)
+exposed a real flaw (ungrounded dense seeds answered out-of-domain questions), fixed with a grounding rule: **no canonical
+entity mention ⇒ no graph evidence ⇒ abstain**. Trade-off: purely conceptual questions that name no known entity now abstain.
+
+## Submission checklist (case-study §7)
+
+| Required | Where | State |
+|---|---|---|
+| `src/` LangGraph pipelines, MCP servers, tools, agents | `src/hcgrag/` | done, 66 tests |
+| `tests/red_team/` 25 probes + ASR report | `tests/red_team/` | done, run |
+| `tests/load/` k6 + JMeter scripts + HTML/JSON outputs | `tests/load/` | done, **both executed locally** |
+| `docs/RCA_report.md` | `docs/RCA_report.md` | done (generated from a local fault-injection drill, not a real incident) |
+| `Dockerfile` | `Dockerfile`, `docker-compose.yml` | written; **not built here (no Docker)** |
+| README with endpoint URLs + architecture diagram | this file | local URLs; no Azure URL exists |
+| Azure Container Apps / Blob / Cosmos deployment | `infra/` | **not deployed** |
+| 1,000-VU P95 < 2.5 s / errors < 1 % | | **not met on this host** |
 
 ## Architecture
 
@@ -108,7 +119,7 @@ Live view/edit: UI → Observability tab or `PUT /v1/admin/config`.
 cd pwchackthonram
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"                 # add ,bge for BAAI/bge-base-en-v1.5 ; ,azure ; ,llm
-pytest -q                               # 64 tests
+pytest -q                               # 66 tests
 HCG_EMBEDDING_BACKEND=hash python -m hcgrag.api     # http://localhost:8000/ui/  (dev mode: tenant via X-Tenant-ID)
 curl -s localhost:8000/v1/query -H 'content-type: application/json' \
      -d '{"query":"Is step therapy waived for Jardiance in CKD stage 3?"}'

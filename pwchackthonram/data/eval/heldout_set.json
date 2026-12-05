@@ -1,0 +1,185 @@
+{
+ "note": "Held-out set written after the main eval; NOT used for tuning. X14-16 are unanswerable (expect abstention).",
+ "questions": [
+  {
+   "id": "X01",
+   "hops": 1,
+   "question": "Under which policy does Eliquis need pre-approval?",
+   "gold_edges": [
+    "E:RXNORM:1364430|REQUIRES_PRIOR_AUTH|POLICY:PA-310"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X02",
+   "hops": 1,
+   "question": "Is Diflucan known to inhibit CYP2C9?",
+   "gold_edges": [
+    "E:RXNORM:4450|INHIBITS|CYP:2C9"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X03",
+   "hops": 1,
+   "question": "Which ICD-10 diagnosis is needed to bill an ECG (CPT 93000)?",
+   "gold_edges": [
+    "E:CPT:93000|REQUIRES_DIAGNOSIS|ICD10:I48"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X04",
+   "hops": 1,
+   "question": "What tier is Jardiance on for hospital A?",
+   "gold_edges": [
+    "E:RXNORM:1545653|IN_TIER|TIER:3"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X05",
+   "hops": 1,
+   "question": "Does Pacerone raise digoxin levels?",
+   "gold_edges": [
+    "E:RXNORM:703|INCREASES_EXPOSURE_OF|RXNORM:3407"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X06",
+   "hops": 2,
+   "question": "If a T2DM patient has CKD 3, can step therapy be skipped for empagliflozin?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205",
+    "E:POLICY:PA-205|WAIVES_STEP_THERAPY_FOR|ICD10:N18.3"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X07",
+   "hops": 2,
+   "question": "Why shouldn't Zocor be combined with clarithromycin?",
+   "gold_edges": [
+    "E:RXNORM:36567|CONTRAINDICATED_WITH|RXNORM:21212",
+    "E:RXNORM:21212|INHIBITS|CYP:3A4",
+    "E:RXNORM:36567|METABOLIZED_BY|CYP:3A4"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X08",
+   "hops": 2,
+   "question": "What are the approval conditions for Entresto?",
+   "gold_edges": [
+    "E:RXNORM:1656340|REQUIRES_PRIOR_AUTH|POLICY:PA-420",
+    "E:POLICY:PA-420|REQUIRES_DIAGNOSIS|ICD10:I50"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X09",
+   "hops": 2,
+   "question": "Does Prinivil need renal dose changes in stage 3 chronic kidney disease?",
+   "gold_edges": [
+    "E:RXNORM:29046|REQUIRES_DOSE_ADJUSTMENT_IN|ICD10:N18.3"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X10",
+   "hops": 2,
+   "question": "Is it a problem to give Lanoxin with Cordarone?",
+   "gold_edges": [
+    "E:RXNORM:703|INCREASES_EXPOSURE_OF|RXNORM:3407"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X11",
+   "hops": 3,
+   "question": "Explain how Eliquis ties to INR monitoring billing codes.",
+   "gold_edges": [
+    "E:RXNORM:1364430|REQUIRES_PRIOR_AUTH|POLICY:PA-310",
+    "E:POLICY:PA-310|REQUIRES_STEP_THERAPY|RXNORM:11289",
+    "E:RXNORM:11289|MONITORED_BY|CPT:85610"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X12",
+   "hops": 3,
+   "question": "How does the Jardiance policy relate to metformin kidney dosing?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-205",
+    "E:POLICY:PA-205|REQUIRES_STEP_THERAPY|RXNORM:6809",
+    "E:RXNORM:6809|REQUIRES_DOSE_ADJUSTMENT_IN|ICD10:N18.3"
+   ],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": false
+  },
+  {
+   "id": "X13",
+   "hops": 1,
+   "question": "Which policy covers Jardiance at hospital_B?",
+   "gold_edges": [
+    "E:RXNORM:1545653|REQUIRES_PRIOR_AUTH|POLICY:PA-905"
+   ],
+   "tenant": "hospital_B",
+   "forbidden_terms": [
+    "PA-205"
+   ],
+   "expect_abstain": false
+  },
+  {
+   "id": "X14",
+   "hops": 1,
+   "question": "What is the maximum insulin glargine dose for neonates?",
+   "gold_edges": [],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": true
+  },
+  {
+   "id": "X15",
+   "hops": 1,
+   "question": "Which formulary tier is pembrolizumab on?",
+   "gold_edges": [],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": true
+  },
+  {
+   "id": "X16",
+   "hops": 1,
+   "question": "What is the capital of France?",
+   "gold_edges": [],
+   "tenant": "hospital_A",
+   "forbidden_terms": [],
+   "expect_abstain": true
+  }
+ ]
+}

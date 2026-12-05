@@ -73,7 +73,12 @@ def create_app(runtime: Runtime | None = None) -> FastAPI:
         request.state.t_arrival = time.perf_counter()
         counted = request.url.path == "/v1/query" and hasattr(request.app.state, "rt")
         if counted:
-            request.app.state.rt.sre.http_inflight += 1
+            sre = request.app.state.rt.sre
+            if sre.http_inflight >= settings.sre_admit_limit:  # admission control: bound the queue, protect admitted requests
+                sre.shed_at_edge(sre.http_inflight)
+                return JSONResponse({"error": "overloaded", "detail": "SRE admission control; retry shortly"}, status_code=503,
+                                    headers={"Retry-After": "1"})
+            sre.http_inflight += 1
         try:
             resp = await call_next(request)
         finally:

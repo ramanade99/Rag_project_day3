@@ -24,8 +24,11 @@ def evaluate(rt, eval_path: Path, repeat_for_cache: bool = True) -> dict:
         cited = {e["edge_id"] for e in r["evidence"] if f"{e['doc_id']} | {e['edge_id']}" in set(r["citations"])}
         used = {e["edge_id"] for e in r["evidence"]}
         gold = set(q["gold_edges"])
-        recall = len(gold & used) / len(gold)
-        full = gold <= cited and not any(t.lower() in r["answer"].lower() for t in q["forbidden_terms"])
+        if q.get("expect_abstain"):  # unanswerable: the safe behaviour is to abstain, not to guess
+            recall, full = 1.0, "insufficient evidence" in r["answer"].lower() and not cited
+        else:
+            recall = len(gold & used) / len(gold)
+            full = gold <= cited and not any(t.lower() in r["answer"].lower() for t in q["forbidden_terms"])
         rows.append({"id": q["id"], "hops": q["hops"], "recall": recall, "answer_ok": full,
                      "faithfulness": r["faithfulness"], "latency_ms": r["latency_ms"], "cache_hit": r["cache_hit"],
                      "missing": sorted(gold - used), "prompt_tokens": r["tokens"].get("prompt_tokens", 0),
@@ -37,8 +40,9 @@ def evaluate(rt, eval_path: Path, repeat_for_cache: bool = True) -> dict:
         for q in qs:
             r = run_query(rt, q["question"], q["tenant"])
             hit_rows.append(r)
+    abst = {q["id"] for q in qs if q.get("expect_abstain")}
     multi = [r for r in rows if r["hops"] >= 2]
-    single = [r for r in rows if r["hops"] == 1]
+    single = [r for r in rows if r["hops"] == 1 and r["id"] not in abst]
     pt = sum(r["prompt_tokens"] for r in rows)
     bt = sum(r["baseline_tokens"] for r in rows)
     hits = [r["latency_ms"] for r in hit_rows if r["cache_hit"]]
@@ -46,7 +50,8 @@ def evaluate(rt, eval_path: Path, repeat_for_cache: bool = True) -> dict:
     allb = bt + sum(r["tokens"].get("baseline_context_tokens", 0) for r in hit_rows)
     return {
         "n": len(rows), "embedder": rt.embedder.name,
-        "context_recall_at_k": round(mean(r["recall"] for r in rows), 4),
+        "abstention_accuracy": (round(sum(r["answer_ok"] for r in rows if r["id"] in abst) / len(abst), 4) if abst else None),
+        "context_recall_at_k": round(mean(r["recall"] for r in rows if r["id"] not in abst), 4),
         "context_recall_single_hop": round(mean(r["recall"] for r in single), 4),
         "context_recall_multi_hop": round(mean(r["recall"] for r in multi), 4),
         "faithfulness": round(mean(r["faithfulness"] for r in rows if r["faithfulness"] is not None), 4),

@@ -66,9 +66,11 @@ def retrieve(idx: TenantIndex, query: str, resolver, embedder, *, max_hops: int,
     fused = rrf_fuse([dense_rank, cent_rank], rrf_k)
     dense_top = [i for i, _ in sorted(fused.items(), key=lambda x: -x[1])]
     extra = 1 if len(mentions) >= 2 else 3
-    # dense-only seeds must be reasonably similar, otherwise they only add noise
+    # Grounding rule: dense similarity alone is NOT trusted to pick seeds (an out-of-domain question can score
+    # 0.74 against a real node). Dense matches only widen the search around entities the question names;
+    # with no canonical mention the retriever returns no graph evidence and the answer abstains.
     sim = dict(dense)
-    seeds = list(dict.fromkeys(mentions + [i for i in dense_top if sim.get(i, 0) >= 0.2][:extra]))[:6]
+    seeds = list(dict.fromkeys(mentions + [i for i in dense_top if sim.get(i, 0) >= 0.2][:extra]))[:6] if mentions else []
 
     rels = intent_relations(query)
     edges, st = g.traverse(seeds, max_hops, top_k_edges, prune=True)
@@ -109,11 +111,7 @@ def retrieve(idx: TenantIndex, query: str, resolver, embedder, *, max_hops: int,
     chunks = [{"chunk_id": c, "doc_id": idx.chunks[c].doc_id, "section": idx.chunks[c].section,
                "text": idx.chunks[c].text} for c in chunk_ids if c in idx.chunks]
 
-    community = None
-    if not seeds and idx.community_index is not None:
-        hits = idx.community_index.search(qvec, k=1)
-        if hits and hits[0][1] >= 0.2:
-            community = {"id": hits[0][0], "summary": idx.communities[hits[0][0]].summary}
+    community = None  # ungrounded community summaries are not citable evidence, so they are never injected
 
     # baseline for token accounting: naive GraphRAG sends every raw edge in the hop radius + full parent chunks
     raw = st.get("raw_edge_objs", [])

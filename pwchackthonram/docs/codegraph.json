@@ -145,6 +145,7 @@
      "subscribe",
      "p95",
      "gate",
+     "shed_at_edge",
      "release",
      "_alert",
      "raise_alert",
@@ -152,7 +153,7 @@
     ]
    }
   ],
-  "loc": 164,
+  "loc": 172,
   "imported_by": [
    "hcgrag.runtime"
   ]
@@ -219,11 +220,29 @@
    {
     "kind": "def",
     "name": "app_factory",
-    "line": 219,
+    "line": 224,
     "doc": ""
    }
   ],
-  "loc": 220,
+  "loc": 225,
+  "imported_by": []
+ },
+ "hcgrag.cli": {
+  "path": "src/hcgrag/cli.py",
+  "doc": "Operator CLI:  python -m hcgrag.cli ingest [tenant ...]   |   python -m hcgrag.cli status",
+  "imports": [
+   "hcgrag.ingestion.pipeline",
+   "hcgrag.runtime"
+  ],
+  "defs": [
+   {
+    "kind": "def",
+    "name": "main",
+    "line": 8,
+    "doc": ""
+   }
+  ],
+  "loc": 25,
   "imported_by": []
  },
  "hcgrag.config": {
@@ -245,11 +264,11 @@
    {
     "kind": "def",
     "name": "get_settings",
-    "line": 93,
+    "line": 94,
     "doc": ""
    }
   ],
-  "loc": 94,
+  "loc": 95,
   "imported_by": [
    "hcgrag.agents.sre",
    "hcgrag.api.main",
@@ -297,11 +316,11 @@
    {
     "kind": "def",
     "name": "get_embedder",
-    "line": 68,
+    "line": 86,
     "doc": ""
    }
   ],
-  "loc": 77,
+  "loc": 95,
   "imported_by": [
    "hcgrag.index.knowledge_index",
    "hcgrag.ingestion.pipeline",
@@ -323,7 +342,7 @@
     "doc": ""
    }
   ],
-  "loc": 62,
+  "loc": 67,
   "imported_by": []
  },
  "hcgrag.index": {
@@ -415,7 +434,7 @@
     "doc": ""
    }
   ],
-  "loc": 127,
+  "loc": 125,
   "imported_by": [
    "hcgrag.llm",
    "hcgrag.mcp_servers.servers",
@@ -687,6 +706,7 @@
   ],
   "loc": 49,
   "imported_by": [
+   "hcgrag.cli",
    "hcgrag.runtime"
   ]
  },
@@ -1050,6 +1070,7 @@
   "loc": 144,
   "imported_by": [
    "hcgrag.api.main",
+   "hcgrag.cli",
    "hcgrag.mcp_servers.__main__",
    "hcgrag.mcp_servers.servers"
   ]

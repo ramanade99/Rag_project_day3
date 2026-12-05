@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     # --- SRE ----------------------------------------------------------------
     sre_window: int = 200
     sre_inflight_limit: int = 64
+    sre_admit_limit: int = 64   # HTTP edge: in-flight /v1/query beyond this get 503 + Retry-After (admission control)
     sre_shed_limit: int = 192  # admitted requests beyond this are shed (degraded response) on cache miss
     sre_breaker_failures: int = 5
     sre_breaker_cooldown_s: float = 15.0

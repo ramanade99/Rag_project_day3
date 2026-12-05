@@ -42,6 +42,15 @@ async def vu(client, stop_at, target_fn, vid, res, headers):
         await asyncio.sleep(0.3 + random.random() * 0.7)
 
 
+def render_html(rep: dict) -> str:
+    import html
+    rows = "".join(f"<tr><td>{html.escape(k)}</td><td>{html.escape(json.dumps(v))}</td></tr>" for k, v in rep.items() if k != "thresholds")
+    th = "".join(f"<li style='color:{'green' if v else 'crimson'}'>{html.escape(k)}: {'PASS' if v else 'FAIL'}</li>" for k, v in rep["thresholds"].items())
+    return ("<!doctype html><meta charset=utf-8><title>Load report</title><style>body{font:14px system-ui;margin:2em}"
+            "td{border:1px solid #ddd;padding:4px 10px}table{border-collapse:collapse}</style>"
+            f"<h2>Load test report</h2><ul>{th}</ul><table>{rows}</table>")
+
+
 async def main(a):
     headers = {"X-Tenant-ID": "hospital_A", **({"X-API-Key": a.api_key} if a.api_key else {})}
     stages = [(a.stage_secs, 50), (a.stage_secs * 2, a.peak // 2), (a.stage_secs * 2, a.peak), (a.stage_secs * 2, a.peak), (a.stage_secs, 0)]
@@ -81,6 +90,7 @@ async def main(a):
                          "p95_cache_hit_lt_400": rep["latency_ms"]["p95_cache_hit"] < 400}
     out = Path(a.out)
     out.write_text(json.dumps(rep, indent=1))
+    out.with_suffix(".html").write_text(render_html(rep))
     print(json.dumps(rep, indent=1))
 
 

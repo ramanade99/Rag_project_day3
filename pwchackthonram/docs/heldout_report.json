@@ -1,0 +1,237 @@
+{
+ "n": 16,
+ "embedder": "hash-384",
+ "abstention_accuracy": 1.0,
+ "context_recall_at_k": 0.9487,
+ "context_recall_single_hop": 1.0,
+ "context_recall_multi_hop": 0.9048,
+ "faithfulness": 1.0,
+ "multi_hop_accuracy": 0.8571,
+ "single_hop_accuracy": 1.0,
+ "token_reduction_pruning_only": 0.2133,
+ "token_reduction_with_cache": 0.5475,
+ "latency_ms_cache_miss": {
+  "p50": 14.66,
+  "p95": 26.18
+ },
+ "latency_ms_cache_hit": {
+  "p50": 4.08,
+  "p95": 4.55,
+  "n": 13
+ },
+ "cache_hits_second_pass": "13/16",
+ "failures": [
+  {
+   "id": "X11",
+   "hops": 3,
+   "recall": 0.3333333333333333,
+   "answer_ok": false,
+   "faithfulness": 1.0,
+   "latency_ms": 14.08,
+   "cache_hit": false,
+   "missing": [
+    "E:POLICY:PA-310|REQUIRES_STEP_THERAPY|RXNORM:11289",
+    "E:RXNORM:11289|MONITORED_BY|CPT:85610"
+   ],
+   "prompt_tokens": 590,
+   "baseline_tokens": 828
+  }
+ ],
+ "rows": [
+  {
+   "id": "X01",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 347.85,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 590,
+   "baseline_tokens": 828
+  },
+  {
+   "id": "X02",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 18.69,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 527,
+   "baseline_tokens": 938
+  },
+  {
+   "id": "X03",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 15.45,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 443,
+   "baseline_tokens": 521
+  },
+  {
+   "id": "X04",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 19.52,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 741,
+   "baseline_tokens": 1899
+  },
+  {
+   "id": "X05",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 15.46,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 485,
+   "baseline_tokens": 995
+  },
+  {
+   "id": "X06",
+   "hops": 2,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 16.81,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 832,
+   "baseline_tokens": 955
+  },
+  {
+   "id": "X07",
+   "hops": 2,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 14.59,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 747,
+   "baseline_tokens": 1189
+  },
+  {
+   "id": "X08",
+   "hops": 2,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 12.77,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 458,
+   "baseline_tokens": 546
+  },
+  {
+   "id": "X09",
+   "hops": 2,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 14.17,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 786,
+   "baseline_tokens": 1079
+  },
+  {
+   "id": "X10",
+   "hops": 2,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 14.01,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 610,
+   "baseline_tokens": 995
+  },
+  {
+   "id": "X11",
+   "hops": 3,
+   "recall": 0.3333333333333333,
+   "answer_ok": false,
+   "faithfulness": 1.0,
+   "latency_ms": 14.08,
+   "cache_hit": false,
+   "missing": [
+    "E:POLICY:PA-310|REQUIRES_STEP_THERAPY|RXNORM:11289",
+    "E:RXNORM:11289|MONITORED_BY|CPT:85610"
+   ],
+   "prompt_tokens": 590,
+   "baseline_tokens": 828
+  },
+  {
+   "id": "X12",
+   "hops": 3,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 14.66,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 745,
+   "baseline_tokens": 910
+  },
+  {
+   "id": "X13",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 26.18,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 413,
+   "baseline_tokens": 237
+  },
+  {
+   "id": "X14",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 12.25,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 488,
+   "baseline_tokens": 0
+  },
+  {
+   "id": "X15",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 12.02,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 495,
+   "baseline_tokens": 0
+  },
+  {
+   "id": "X16",
+   "hops": 1,
+   "recall": 1.0,
+   "answer_ok": true,
+   "faithfulness": 1.0,
+   "latency_ms": 11.27,
+   "cache_hit": false,
+   "missing": [],
+   "prompt_tokens": 427,
+   "baseline_tokens": 0
+  }
+ ]
+}

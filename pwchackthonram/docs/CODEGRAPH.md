@@ -20,31 +20,37 @@ Agent 4 - Red Teaming: pre-retrieval guard node + automated adversarial batch ha
 - imports: redteam_rules
 - imported by: runtime
 
-## `hcgrag.agents.sre` (164 loc)
+## `hcgrag.agents.sre` (172 loc)
 Agent 2 - SRE: continuous health check + circuit breaker.
 - symbols: Decision, SREAgent
 - imports: config, telemetry
 - imported by: runtime
 
-## `hcgrag.api.main` (220 loc)
+## `hcgrag.api.main` (225 loc)
 FastAPI service: query API, graph/workflow introspection for the UI, ops (Observability/SRE/RCA) and admin.
 - symbols: QueryIn, ParamsIn, IngestIn, ChaosIn, create_app(), app_factory()
 - imports: config, runtime, workflow.graph
 - imported by: -
 
-## `hcgrag.config` (94 loc)
+## `hcgrag.cli` (25 loc)
+Operator CLI:  python -m hcgrag.cli ingest [tenant ...]   |   python -m hcgrag.cli status
+- symbols: main()
+- imports: ingestion.pipeline, runtime
+- imported by: -
+
+## `hcgrag.config` (95 loc)
 Typed, env-driven configuration. The six hackathon hyper-parameters are first-class fields.
 - symbols: Settings, get_settings()
 - imports: -
 - imported by: agents.sre, api.main, llm, runtime
 
-## `hcgrag.embeddings` (77 loc)
+## `hcgrag.embeddings` (95 loc)
 Step 4: dense embeddings. BAAI/bge-base-en-v1.5 in production; deterministic hashing embedder offline.
 - symbols: Embedder, HashEmbedder, BgeEmbedder, get_embedder()
 - imports: -
 - imported by: index.knowledge_index, ingestion.pipeline, runtime
 
-## `hcgrag.evaluation` (62 loc)
+## `hcgrag.evaluation` (67 loc)
 KPI evaluator for the six acceptance thresholds that are measurable offline.
 - symbols: evaluate()
 - imports: telemetry, workflow.graph
@@ -56,7 +62,7 @@ Step 5a: adjacency property graph (Entity -> typed Edge -> Entity) with 1-3 hop 
 - imports: models
 - imported by: index.hybrid, index.knowledge_index
 
-## `hcgrag.index.hybrid` (127 loc)
+## `hcgrag.index.hybrid` (125 loc)
 Hybrid retrieval: dense entry points + canonical mentions -> RRF with graph centrality -> 1-3 hop traversal
 - symbols: intent_relations(), rrf_fuse(), edge_dict(), retrieve()
 - imports: index.graph, index.knowledge_index, tokenization
@@ -102,7 +108,7 @@ Step 1a: format loaders (PDF, DOCX, Markdown/TXT, FHIR/JSON) -> normalised text.
 Steps 1-6 orchestration: Blob -> load -> chunk -> extract -> resolve -> embed -> index -> persist.
 - symbols: seed_blobs_from_corpus(), ingest_tenant()
 - imports: embeddings, index.knowledge_index, ingestion.entities, ingestion.loaders, storage.blob, storage.graph_store
-- imported by: runtime
+- imported by: cli, runtime
 
 ## `hcgrag.llm` (97 loc)
 LLM layer: deterministic extractive synthesiser (offline, T=0) and LangChain chat models (Anthropic / Azure OpenAI).
@@ -156,7 +162,7 @@ Deterministic guard rules shared by the live Red Team guard node, the ingest-tim
 Composition root: wires settings, stores, embedder, cache, agents, MCP hub and the LangGraph workflow.
 - symbols: UnknownTenant, Runtime
 - imports: agents.observability, agents.rca, agents.redteam, agents.sre, config, embeddings, index.hybrid, index.knowledge_index, ingestion.entities, ingestion.pipeline, llm, mcp_hub, storage.blob, storage.cache, storage.graph_store, telemetry, workflow.graph
-- imported by: api.main, mcp_servers.__main__, mcp_servers.servers
+- imported by: api.main, cli, mcp_servers.__main__, mcp_servers.servers
 
 ## `hcgrag.storage.blob` (61 loc)
 Raw-document and graph-snapshot storage: Azure Blob Storage in prod, local directory otherwise.

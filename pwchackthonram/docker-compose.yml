@@ -1,0 +1,20 @@
+# Local production-like stack (needs Docker):  docker compose up --build
+# App (2 workers, shared Redis semantic cache) + Redis. Open http://localhost:8000/ui/
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 10 }
+  app:
+    build: { context: ., args: { WITH_BGE: "${WITH_BGE:-false}" } }
+    depends_on: { redis: { condition: service_healthy } }
+    ports: ["8000:8000"]
+    environment:
+      HCG_REDIS_URL: redis://redis:6379/0
+      HCG_EMBEDDING_BACKEND: ${HCG_EMBEDDING_BACKEND:-auto}
+      HCG_API_KEYS: ${HCG_API_KEYS:-}
+      HCG_ADMIN_KEY: ${HCG_ADMIN_KEY:-}
+      WEB_CONCURRENCY: "2"
+    command: ["sh", "-c", "python -m hcgrag.cli ingest && python -m hcgrag.api"]
+    volumes: ["hcg_var:/app/var"]
+volumes: { hcg_var: {} }

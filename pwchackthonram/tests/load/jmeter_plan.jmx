@@ -102,9 +102,9 @@
             <stringProp name="DurationAssertion.duration">2500</stringProp>
           </DurationAssertion>
           <hashTree/>
-          <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="Target throughput (samples/min)" enabled="true">
+          <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="Target throughput 6000 samples/min (edit value to change)" enabled="true">
             <intProp name="calcMode">2</intProp>
-            <doubleProp><name>throughput</name><value>${__P(throughput_per_min,6000)}</value><savedValue>0.0</savedValue></doubleProp>
+            <doubleProp><name>throughput</name><value>6000.0</value><savedValue>0.0</savedValue></doubleProp>
           </ConstantThroughputTimer>
           <hashTree/>
         </hashTree>
