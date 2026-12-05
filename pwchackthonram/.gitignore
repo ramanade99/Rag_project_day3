@@ -5,3 +5,9 @@ __pycache__/
 var/
 *.egg-info/
 .env
+
+# repo-root .gitignore ignores "storage/"; our package of that name must be tracked
+!src/hcgrag/storage/
+jmeter.log
+__pycache__/
+*.pyc

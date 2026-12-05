@@ -151,7 +151,7 @@ src/hcgrag/  ingestion/ (loaders, entities, extractor, chunking, pipeline)  inde
              storage/ (blob, graph_store[Cosmos], cache[Redis])  mcp_servers/  mcp_hub.py  tools.py  agents/ (observability, sre, rca, redteam)
              workflow/graph.py  llm.py  prompts.py  verifier.py  phi.py  redteam_rules.py  token_opt.py  telemetry.py  api/ (+static UI)
 data/        terminology.json, corpus/hospital_{A,B}/ (synthetic), eval/eval_set.json
-tests/       unit/ (64 tests), red_team/ (25 probes + ASR), load/ (k6, JMeter, Python harness, results/)
+tests/       unit/ (66 tests), red_team/ (25 probes + ASR), load/ (k6, JMeter, Python harness, results/)
 docs/        PROMPT_AND_PLAN.md, RCA_report.md, SECURITY.md, eval_report*.json, CODEGRAPH.md/codegraph.json
 infra/       main.bicep, deploy.sh          Dockerfile      scripts/ (run_eval.py, codegraph.py)
 ```
